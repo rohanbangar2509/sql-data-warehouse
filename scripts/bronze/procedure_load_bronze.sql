@@ -187,12 +187,14 @@ BEGIN
 	END TRY
 
 	BEGIN CATCH
+
 		PRINT '===========================================';
 		PRINT 'Error Occured During Loading Bronze Layer';
 		PRINT 'Error Message' + ERROR_MESSAGE();
 		PRINT 'Error Message' + CAST(ERROR_NUMBER() AS NVARCHAR);
 		PRINT 'Error Message' + CAST(ERROR_STATE() AS NVARCHAR);
 		PRINT '===========================================';
+
 	END CATCH
 
 END
