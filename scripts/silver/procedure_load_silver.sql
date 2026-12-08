@@ -47,3 +47,46 @@ FROM (
 ) AS temp
 WHERE temp.flag_last = 1;	-- Selecting the most recent record per customer
 GO
+
+-- Truncate & Insert Data to 'silver.crm_prd_info'
+TRUNCATE TABLE silver.crm_prd_info;
+GO
+
+INSERT INTO silver.crm_prd_info (
+	prd_id,
+	prd_key,
+	prd_cat_id,
+	prd_nm,
+	prd_cost,
+	prd_line,
+	prd_start_dt,
+	prd_end_dt
+)
+SELECT 
+	prd_id,
+	prd_key,
+	prd_cat_id,
+	prd_nm,
+	prd_cost,
+	prd_line,
+	prd_start_dt,
+	prd_end_dt
+FROM (
+	SELECT 
+		prd_id,
+		SUBSTRING(TRIM(prd_key),7,LEN(TRIM(prd_key))) AS prd_key,
+		REPLACE(SUBSTRING(TRIM(prd_key),1,5),'-','_') AS prd_cat_id,
+		TRIM(prd_nm) AS prd_nm,
+		ISNULL(prd_cost,0) AS prd_cost,
+		CASE
+			WHEN UPPER(TRIM(prd_line)) = 'M' THEN 'Mountain'
+			WHEN UPPER(TRIM(prd_line)) = 'R' THEN 'Road'
+			WHEN UPPER(TRIM(prd_line)) = 'S' THEN 'Other Sales'
+			WHEN UPPER(TRIM(prd_line)) = 'T' THEN 'Touring'
+			ELSE 'n/a'
+		END AS prd_line,
+		prd_start_dt,
+		DATEADD(DAY,-1,LEAD(prd_start_dt,1) OVER(PARTITION BY prd_key ORDER BY prd_start_dt ASC)) AS prd_end_dt
+	FROM bronze.crm_prd_info
+) AS temp;
+GO
