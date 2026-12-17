@@ -123,9 +123,18 @@ FROM (
 		TRIM(sls_prd_key) AS sls_prd_key,
 		sls_cust_id,
 		-- Converting int to Valid DATE Format
-		CAST(CAST(sls_order_dt AS NVARCHAR) AS DATE) AS sls_order_dt,
-		CAST(CAST(sls_ship_st AS NVARCHAR) AS DATE) AS sls_ship_st,
-		CAST(CAST(sls_due_dt AS NVARCHAR) AS DATE) AS sls_due_dt,
+		CASE
+			WHEN LEN(sls_order_dt) = 8 THEN CAST(CAST(sls_order_dt AS NVARCHAR) AS DATE)
+			ELSE NULL
+		END AS sls_order_dt,
+		CASE
+			WHEN LEN(sls_ship_st) = 8 THEN CAST(CAST(sls_ship_st AS NVARCHAR) AS DATE)
+			ELSE NULL
+		END AS sls_ship_st,
+		CASE
+			WHEN LEN(sls_due_dt) = 8 THEN CAST(CAST(sls_due_dt AS NVARCHAR) AS DATE)
+			ELSE NULL
+		END AS sls_due_dt,
 		-- Calculating [sls_sales] from [sls_price] & [sls_quantity]
 		CASE
 			WHEN 
@@ -152,12 +161,6 @@ FROM (
 		END AS sls_price
 	FROM bronze.crm_sales_details
 	WHERE 
-		-- Taking only the dates with lenght of 8 for valid Date Format [YYYY-mm-dd]
-		(
-			LEN(sls_order_dt) = 8 AND 
-			LEN(sls_ship_st) = 8 AND
-			LEN(sls_due_dt) = 8
-		) AND
 		-- Checking 2 NON-NULL Values simultaniously
 		(
 			(sls_sales IS NOT NULL AND sls_quantity IS NOT NULL) OR
