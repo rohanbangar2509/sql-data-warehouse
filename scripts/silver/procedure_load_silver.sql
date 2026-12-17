@@ -139,7 +139,7 @@ FROM (
 		CASE 
 			WHEN 
 				sls_quantity IS NULL 
-			THEN ABS(sls_sales / sls_price)
+			THEN ABS(sls_sales / NULLIF(sls_price,0))
 			ELSE ABS(sls_quantity)
 		END AS sls_quantity,
 		-- Calculating [sls_price] from [sls_sales] & [sls_quantity]
@@ -147,7 +147,7 @@ FROM (
 			WHEN	
 				sls_price = 0 OR
 				sls_price IS NULL
-			THEN ABS(sls_sales / sls_quantity)
+			THEN ABS(sls_sales / NULLIF(sls_quantity,0))
 			ELSE ABS(sls_price)
 		END AS sls_price
 	FROM bronze.crm_sales_details
