@@ -170,3 +170,40 @@ FROM (
 ) AS temp;
 GO
  
+
+-- Truncate & Insert Data to 'silver.erp_cust_az12'
+TRUNCATE TABLE silver.erp_cust_az12;
+GO
+
+INSERT INTO silver.erp_cust_az12 (
+	CID,
+	BDATE,
+	GEN
+)
+SELECT 
+	CID,
+	BDATE,
+	GEN	
+FROM (
+	SELECT 
+		-- Removed 'NAS' if present in CID
+		CASE 
+			WHEN CID LIKE 'NAS%' THEN SUBSTRING(TRIM(CID),4,LEN(TRIM(CID)))
+			ELSE TRIM(CID)
+		END AS CID
+		,
+		-- Replace Invalid BDATE -> NULL
+		CASE
+			WHEN BDATE > GETDATE() THEN NULL
+			ELSE BDATE
+		END AS BDATE,
+		-- Normalized the Gender to [Female,Male,Other and n/a]
+		CASE
+			WHEN UPPER(TRIM(GEN)) IN ('F','FEMALE') THEN 'Female'
+			WHEN UPPER(TRIM(GEN)) IN ('M','MALE') THEN 'Male'
+			WHEN UPPER(TRIM(GEN)) IN ('O','OTHER') THEN 'Other'
+			ELSE 'n/a'
+		END AS GEN
+	FROM bronze.erp_cust_az12
+) AS temp;
+GO
