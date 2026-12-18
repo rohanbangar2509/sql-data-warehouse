@@ -236,3 +236,29 @@ FROM (
 	FROM bronze.erp_loc_a101
 ) AS temp;
 GO
+
+
+-- Truncate & Insert Data to 'silver.erp_px_cat_g1v2'
+TRUNCATE TABLE silver.erp_px_cat_g1v2;
+GO
+
+INSERT INTO silver.erp_px_cat_g1v2 (
+	ID,
+	CAT,
+	SUBCAT,
+	MAINTENANCE
+)
+SELECT 
+	ID,
+	CAT,
+	SUBCAT,
+	MAINTENANCE	
+FROM (
+	SELECT 
+		TRIM(ID) AS ID,
+		TRIM(CAT) AS CAT,
+		TRIM(SUBCAT) AS SUBCAT,
+		TRIM(MAINTENANCE) AS MAINTENANCE
+	FROM bronze.erp_px_cat_g1v2
+) AS temp;
+GO
