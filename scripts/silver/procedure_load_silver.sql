@@ -207,3 +207,32 @@ FROM (
 	FROM bronze.erp_cust_az12
 ) AS temp;
 GO
+
+-- Truncate & Insert Data to 'silver.erp_loc_a101'
+TRUNCATE TABLE silver.erp_loc_a101;
+GO
+
+INSERT INTO silver.erp_loc_a101 (
+	CID,
+	CNTRY
+)
+SELECT 
+	CID,
+	CNTRY
+FROM (
+	SELECT 
+		-- Replaced all 'AW-00011000' to 'AW00011000'
+		REPLACE(TRIM(CID),'-','') AS CID,
+		-- Normalized Country Codes to Country & Handled Missing Values
+		CASE
+			WHEN UPPER(TRIM(CNTRY)) IN ('DE','GERMANY') THEN 'Germany'
+			WHEN UPPER(TRIM(CNTRY)) IN ('USA','US','UNITED STATES') THEN 'United States'
+			WHEN UPPER(TRIM(CNTRY)) IN ('AUSTRALIA') THEN 'Australia'
+			WHEN UPPER(TRIM(CNTRY)) IN ('UK','UNITED KINGDOM') THEN 'United Kingdom'
+			WHEN UPPER(TRIM(CNTRY)) IN ('CANADA') THEN 'Canada'
+			WHEN UPPER(TRIM(CNTRY)) IN ('FRANCE') THEN 'France'
+			ELSE NULL
+		END AS CNTRY
+	FROM bronze.erp_loc_a101
+) AS temp;
+GO
