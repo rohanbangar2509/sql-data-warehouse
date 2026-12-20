@@ -153,7 +153,7 @@ BEGIN
 			sls_prd_key,
 			sls_cust_id,
 			sls_order_dt,
-			sls_ship_st,
+			sls_ship_dt,
 			sls_due_dt,
 			sls_sales,
 			sls_quantity,
@@ -164,7 +164,7 @@ BEGIN
 			sls_prd_key,
 			sls_cust_id,
 			sls_order_dt,
-			sls_ship_st,
+			sls_ship_dt,
 			sls_due_dt,
 			sls_sales,
 			sls_quantity,
@@ -180,9 +180,9 @@ BEGIN
 					ELSE NULL
 				END AS sls_order_dt,
 				CASE
-					WHEN LEN(sls_ship_st) = 8 THEN CAST(CAST(sls_ship_st AS NVARCHAR) AS DATE)
+					WHEN LEN(sls_ship_dt) = 8 THEN CAST(CAST(sls_ship_dt AS NVARCHAR) AS DATE)
 					ELSE NULL
-				END AS sls_ship_st,
+				END AS sls_ship_dt,
 				CASE
 					WHEN LEN(sls_due_dt) = 8 THEN CAST(CAST(sls_due_dt AS NVARCHAR) AS DATE)
 					ELSE NULL
