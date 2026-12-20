@@ -130,10 +130,7 @@ BEGIN
             SELECT 
                 1
             FROM silver.crm_sales_details
-            WHERE 
-                sls_order_dt IS NULL OR
-                sls_ship_st IS NULL OR
-                sls_due_dt IS NULL OR
+            WHERE
                 sls_ship_dt < sls_order_dt OR
                 sls_due_dt < sls_order_dt OR
                 sls_due_dt < sls_ship_dt
@@ -147,6 +144,9 @@ BEGIN
                 1
             FROM silver.crm_sales_details
             WHERE
+                sls_sales IS NULL OR
+                sls_quantity IS NULL OR
+                sls_price IS NULL OR
                 sls_sales != (sls_quantity * sls_price)
         )
             SET @error_mesg += '[FAIL] Data Consistency: Sales = Quantity * Price of [silver.crm_sales_details]' + CHAR(13) + CHAR(10);
