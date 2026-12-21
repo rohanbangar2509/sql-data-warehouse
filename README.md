@@ -70,7 +70,7 @@ This project is licensed under the [MIT License](LICENSE). You are free to use, 
 
 ## 🌟 About Me
 
-Hi, I'm **Rohan Bangar** — a 3rd-year B.Tech Computer Science & Engineering (AI) undergraduate at **Vishwakarma Institute of Technology (VIT), Pune**
+Hi, I'm **Rohan Bangar** — B.Tech Computer Science & Engineering (AI) undergraduate at **Vishwakarma Institute of Technology (VIT), Pune**
 
 ### 📫 Connect With Me
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rohan-bangar)
